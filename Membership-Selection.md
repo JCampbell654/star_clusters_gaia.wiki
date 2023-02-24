@@ -1,33 +1,24 @@
 # Membership Selection
 
-## none_filter(data)
+### filter_data(data, cluster_distance, cluster_radius, acceptance_value=0.5, pm_limit_lower=-15, pm_limit_upper=15, bins=300, plot=False)
 
 | Argument    | Type        | Description |
 | ----------- | ----------- |-------------|
 | data      | Data       | The Data object to filter |
+| cluster_distance      | Float       | The assumed distance to the cluster |
+| cluster_radius      | Float       | The assumed radius of the cluster |
+| acceptance_value      | Float       | The threshold for determining whether a star is accepted or rejected based on membership probability |
+| pm_limit_lower      | Float       | The lower limit on proper motion values to consider |
+| pm_limit_upper      | Float       | The upper limit on proper motion values to consider |
+| bins      | Integer       | The amount of bins per axis used to calculate the point density of the data |
+| plot      | Boolean       | Whether to plot the data after the filtering has been carried out |
 
-Much of the data from the Gaia archive has no value for things like parallax and proper motion. Such data is useless as the missing information is crucial for analysis. The None filter traverses the data object given and removes all unusable data, then returns the amended data object.
+This function will use parallax and point density calculations to find the probability of each star being a member of the cluster.
 
 Example:
 ```py
-  filtered_data = none_filter(raw_data)
+  raw_data = Data("Data/NGC 2232.json")
+  filtered_data = filter_data(raw_data, 720, 5)
 ```
 
 #### Returns: Data
-
-## parallax_filter(data, distance, radius)
-
-| Argument    | Type        | Description |
-| ----------- | ----------- |-------------|
-| data       | Data       | The Data object to filter |
-| distance   | float      | The distance to the centre of the cluster (parsecs) |
-| radius     | float      | The radius of the cluster  (parsecs)|
-
-The parallax filter will output an array containing the membership probabilities of each star for a given probability distribution within the error bounds of the position of the star.
-
-Example:
-```py
-  filtered_data = parallax_filter(raw_data, 500, 3.5)
-```
-
-#### Returns: numpy array
