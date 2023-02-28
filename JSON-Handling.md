@@ -18,6 +18,19 @@ In this case, the script running the method would be in the same location as the
 
 #### Returns: Data
 
+## save(path)
+
+| Argument    | Type        | Description |
+| ----------- | ----------- |-------------|
+| path      | String       | The path to save the file to |
+
+Saves the data in a json file at the desired location
+
+Example:
+```py
+  filtered_data.save("Filtered Data/cluster.json")
+```
+
 ## get_metadata_index(key)
 
 | Argument    | Type        | Description |
