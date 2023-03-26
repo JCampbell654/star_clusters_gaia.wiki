@@ -1,6 +1,6 @@
 # Membership Selection
 
-### filter_data(data, cluster_distance, cluster_radius, pm_limit_lower=-15, pm_limit_upper=15, bins=300, plot=False)
+### filter_data(data, cluster_distance, cluster_radius, pm_limit_lower=-30, pm_limit_upper=30, bins=300, plot=False)
 
 | Argument    | Type        | Description |
 | ----------- | ----------- |-------------|
@@ -33,7 +33,7 @@ This function will filter stars based on their membership probability. Any star 
 
 Example:
 ```py
-  selected_stars = select_data(filtered_data, probabilities, 0.4)
+  selected_stars = select_data(filtered_data, probabilities, 0.9)
 ```
 
 #### Returns: Data
