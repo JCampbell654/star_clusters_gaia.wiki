@@ -49,55 +49,48 @@ Example:
 
 This will get the metadata index for the right ascension column.
 
-## get_star_data(index)
+## get_data_size()
 
-| Argument    | Type        | Description |
-| ----------- | ----------- |-------------|
-| index      | Integer       | The index of the star to get data for |
+This returns the amount of stars in the data object.
 
-This will get the data for a specific star in the JSON file.
-
-#### Returns: numpy array
+#### Returns: integer
 
 Example:
 ```py
-  data = star_data.get_star_data(0)
+  num = data.get_data_size()
 ```
 
-This will return all the available data for the first star in the JSON file.
+This will get the amount of stars in the "data" object.
 
-## get_dec():
+## centralize_proper_motion()
 
-This will return an array of all declinations within the data
+This function sets the mean proper motion the origin. Should be used after filtering stars.
 
-#### Returns: numpy array
+#### Returns: integer
 
-## get_ra():
+Example:
+```py
+  data.centralize_proper_motion()
+```
 
-This will return an array of all right-ascensions within the data
+## centralize_position()
 
-#### Returns: numpy array
+This function sets the mean position the origin. Should be used after filtering stars.
 
-## get_pmra():
+#### Returns: integer
 
-This will return an array of all right-ascension proper motions within the data
+Example:
+```py
+  data.centralize_proper_motion()
+```
 
-#### Returns: numpy array
+## change_basis()
 
-## get_pmdec():
+This function calculates the radial and tangential proper motion components using the right-ascension and declination proper motion components.
 
-This will return an array of all declination proper motions within the data
+#### Returns: tuple
 
-#### Returns: numpy array
-
-## get_parallax():
-
-This will return an array of all parallaxes within the data
-
-#### Returns: numpy array
-
-## get_parallax_err():
-
-This will return an array of all parallaxe errors within the data
-
-#### Returns: numpy array
+Example:
+```py
+  pmr, pmt = data.change_basis()
+```
